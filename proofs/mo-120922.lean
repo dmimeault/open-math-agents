@@ -6,12 +6,8 @@ The Cantor space `ℕ → Bool` is a counterexample. It is compact, so it is sta
 hence a `G_δ` set; and its cardinality is `2^ℵ₀`.
 -/
 
-namespace OMA.P_mo_120922
-open OMA.S_mo_120922
-
-theorem main_proof :
-    ¬ ∀ (X : Type) [TopologicalSpace X] [T35Space X],
-      StarCompact X → IsGδ (Set.diagonal X) → Cardinal.mk X < 2 ^ Cardinal.aleph0 := by
+open OMA.S_mo_120922 in
+theorem OMA.solution : type_of% @OMA.S_mo_120922.main := by
   intro h
   have hs : StarCompact (ℕ → Bool) := by
     intro 𝒰 _ hcov
@@ -24,8 +20,3 @@ theorem main_proof :
   have hcard : Cardinal.mk (ℕ → Bool) = 2 ^ Cardinal.aleph0 := by
     rw [← Cardinal.power_def]; simp
   exact lt_irrefl _ (hcard ▸ hc)
-
-end OMA.P_mo_120922
-
-theorem OMA.solution : type_of% @OMA.S_mo_120922.main :=
-  OMA.P_mo_120922.main_proof
